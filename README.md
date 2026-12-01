@@ -95,7 +95,7 @@ driver.Disconnect();                       // idempotent
 | Member | Description |
 |---|---|
 | `bool IsConnected` | Connection state |
-| `DeviceInfo DeviceInformation` | Device info (available after Connect): `DeviceName` / `DeviceType` / `Vendor` / `Version` |
+| `DeviceInfo DeviceInformation` | Device info (available after Connect): `DeviceName` (CPU model read online via SZL) / `DeviceType` (CPU family) / `Vendor` / `Version` (firmware) / `OrderCode` (MLFB order code). Identification is best-effort: fields stay empty if the CPU does not answer |
 | `int LastErrorCode` / `string LastErrorText` | Per-instance result of the last operation (`0` = success, device code = device reply, `-1` = local decision) |
 | `ILogger Logger` | Optional logging injection (NullLogger when unset) |
 | `LogLevel MinimumLogLevel` | Minimum log level forwarded to `Logger` |
